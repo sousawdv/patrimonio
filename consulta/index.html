@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consulta Patrimonial</title>
+<meta name="theme-color" content="#204D8B">
+<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#f3f5f9;color:#204D8B}</style>
+</head>
+<body>
+<div id="ld" style="text-align:center"><b>Consulta Patrimonial</b><br><br>Carregando…</div>
+<script id="shimsrc" type="text/plain">
+(function(){var API="https://script.google.com/macros/s/AKfycbzLKvEmy2g5SHgRMbHdouU7t_Zeztc5xUdOVI1HHqd6WonQJLTqdVtJqh2ZVaxQHYFRFA/exec";
+function mk(st){return new Proxy({},{get:function(_,n){
+if(n=="withSuccessHandler")return function(f){return mk(Object.assign({},st,{ok:f}))};
+if(n=="withFailureHandler")return function(f){return mk(Object.assign({},st,{er:f}))};
+if(n=="withUserObject")return function(u){return mk(Object.assign({},st,{u:u}))};
+return function(){var a=[].slice.call(arguments);fetch(API+"?api="+encodeURIComponent(n)+"&args="+encodeURIComponent(JSON.stringify(a)),{credentials:"omit"}).then(function(r){return r.json()}).then(function(j){if(j.ok){st.ok&&st.ok(j.r,st.u)}else{var e=new Error(j.e);st.er?st.er(e,st.u):console.error(e)}}).catch(function(e){st.er?st.er(e,st.u):console.error(e)})}}})}
+window.google={script:{run:mk({}),host:{close:function(){},setHeight:function(){},setWidth:function(){}}}};})();
+</script>
+<script>
+(function(){var API="https://script.google.com/macros/s/AKfycbzLKvEmy2g5SHgRMbHdouU7t_Zeztc5xUdOVI1HHqd6WonQJLTqdVtJqh2ZVaxQHYFRFA/exec";var shim=document.getElementById("shimsrc").textContent;
+function erro(){document.getElementById("ld").innerHTML="<b>Consulta Patrimonial</b><br><br>Não foi possível carregar. <a href=\"\" onclick=\"location.reload();return false\">Tentar de novo</a>"}
+fetch(API+"?api=html",{credentials:"omit"}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return erro();var h=j.r;var tag="<scr"+"ipt>"+shim+"</scr"+"ipt>";h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+'<meta name="viewport" content="width=device-width,initial-scale=1">'+tag}):tag+h;document.open();document.write(h);document.close();document.title="Consulta Patrimonial"}).catch(erro)})();
+</script>
+</body>
+</html>
