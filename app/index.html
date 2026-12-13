@@ -2,14 +2,25 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inventário Patrimonial</title>
 <meta name="theme-color" content="#204D8B">
-<meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbzrcOcSYXSx8Y-ItM1LmoeMbBrhkNsoPgVcVarAbJ2VtRRbwwB15eWeBlt-8OdcAkA8/exec">
-<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#f3f5f9;color:#204D8B}a{color:#204D8B}</style>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f3f5f9;font-family:Arial,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#f3f5f9}
+#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#204D8B;text-align:center;pointer-events:none}
+#fb{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;background:#fff;color:#204D8B;border:1px solid #cfd9ea;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(32,77,139,.15);z-index:5}
+</style>
 </head>
 <body>
-<div style="text-align:center"><b>Inventário Patrimonial</b><br><br>Abrindo… <a href="https://script.google.com/macros/s/AKfycbzrcOcSYXSx8Y-ItM1LmoeMbBrhkNsoPgVcVarAbJ2VtRRbwwB15eWeBlt-8OdcAkA8/exec">toque aqui se não abrir</a></div>
-<script>location.replace("https://script.google.com/macros/s/AKfycbzrcOcSYXSx8Y-ItM1LmoeMbBrhkNsoPgVcVarAbJ2VtRRbwwB15eWeBlt-8OdcAkA8/exec")</script>
+<div id="ld"><div><b>Inventário Patrimonial</b><br><br>Abrindo…</div></div>
+<iframe id="app" title="Inventário Patrimonial" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation" allowfullscreen src="https://script.google.com/macros/s/AKfycbzrcOcSYXSx8Y-ItM1LmoeMbBrhkNsoPgVcVarAbJ2VtRRbwwB15eWeBlt-8OdcAkA8/exec"></iframe>
+<a id="fb" href="https://script.google.com/macros/s/AKfycbzrcOcSYXSx8Y-ItM1LmoeMbBrhkNsoPgVcVarAbJ2VtRRbwwB15eWeBlt-8OdcAkA8/exec" target="_top">Não abriu? Toque aqui</a>
+<script>
+(function(){var f=document.getElementById('app'),ld=document.getElementById('ld'),fb=document.getElementById('fb'),ok=false;
+f.addEventListener('load',function(){ok=true;ld.style.display='none';setTimeout(function(){try{f.focus()}catch(e){}},300)});
+setTimeout(function(){if(!ok)fb.style.display='block'},15000);
+})();
+</script>
 </body>
 </html>
