@@ -249,7 +249,10 @@ document.getElementById("qx").onclick=function(){setF("q","");qi.focus()};
 addEventListener("scroll",function(){document.getElementById("toTop").style.display=scrollY>600?"block":"none"});
 
 /* v2 · base VTCLOG na consulta (somente leitura, sem valores). Marca VTCLOG só nesta base. */
-var BASE=(function(){try{if(/vtc/i.test(location.hash))return "V";return localStorage.getItem("cBase")||"E"}catch(e){return "E"}})();
+/* Aba VTCLOG desligada por ora (pedido do Washington, 13/12/2026). Para religar: VTC_NA_CONSULTA=true */
+var VTC_NA_CONSULTA=false;
+(function(){if(!VTC_NA_CONSULTA){var b=document.getElementById("bsw");if(b)b.style.display="none"}})();
+var BASE=(function(){if(!VTC_NA_CONSULTA)return "E";try{if(/vtc/i.test(location.hash))return "V";return localStorage.getItem("cBase")||"E"}catch(e){return "E"}})();
 var VD=null,VO={u:{},a:{},l:{},m:{}},VLIM=150,LOGOS=[];
 function pl(L){LOGOS=L||[];marcaBase()}
 function marcaBase(){var v=BASE=="V";document.querySelectorAll("#bsw button").forEach(function(b){b.className=b.getAttribute("data-b")==BASE?"on":""});
@@ -257,7 +260,7 @@ var lg=document.getElementById("logos");lg.innerHTML=v&&LOGOS.length?LOGOS.map(f
 document.getElementById("foot").textContent=v?"Patrimônio · VTCLOG, empresa do Grupo Voetur · Responsável: Washington Sousa":"Consulta patrimonial · desenvolvido por Washington Sousa";
 document.getElementById("q").placeholder=v?"Buscar por plaqueta, CR, descrição ou local… (ex.: 3609, notebook, 20º andar)":"Buscar por plaqueta, descrição ou local… (ex.: 6214, cadeira, freezer)";
 var sb=document.getElementById("sub");if(v)sb.textContent="Base VTCLOG"+(VD?" · atualizada em "+VD.hora:" · carregando…");else if(D)sb.textContent="Projeto: aquisição de bens Elfa Goiânia · atualizado às "+D.hora;else sb.textContent="Projeto: aquisição de bens Elfa Goiânia"}
-function setBase(b){if(b==BASE)return;BASE=b;try{localStorage.setItem("cBase",b)}catch(e){}try{history.replaceState(null,"",b=="V"?"#vtclog":location.pathname+location.search)}catch(e){}fechaSh();fechar();F={q:"",sala:"",tipo:"",flag:""};qi.value="";qx();LIM=60;marcaBase();
+function setBase(b){if(b==BASE)return;if(b=="V"&&!VTC_NA_CONSULTA)return;BASE=b;try{localStorage.setItem("cBase",b)}catch(e){}try{history.replaceState(null,"",b=="V"?"#vtclog":location.pathname+location.search)}catch(e){}fechaSh();fechar();F={q:"",sala:"",tipo:"",flag:""};qi.value="";qx();LIM=60;marcaBase();
 if(b=="V"){if(VD)vRender();else vCarregar()}else{if(D)render();else{document.getElementById("app").innerHTML='<div class="ld"><div class="spin"></div>Carregando o patrimônio…</div>';carregar()}}scrollTo({top:0})}
 function vAndar(l){var i=l.indexOf(" · ");return i>0?[l.slice(0,i),l.slice(i+3)]:[l,"GERAL"]}
 function vNum(s){var m=String(s).match(/(\d+)/);return m?Number(m[1]):-1}
