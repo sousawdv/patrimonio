@@ -177,7 +177,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
  <div class="sbar"><div class="bases" id="bsw"><button data-b="E" onclick="setBase('E')">🏷️ Bens etiquetados <span data-un></span></button><button data-b="V" onclick="setBase('V')">🏢 <span data-emp></span></button></div><div class="sw"><span class="ic">🔎</span><input id="q" type="search" autocomplete="off" placeholder="Buscar por plaqueta, descrição ou local… (ex.: 6214, cadeira, freezer)"><button class="x" id="qx" aria-label="Limpar">✕</button></div></div>
 </div>
 <div class="wrap" id="app"><div class="ld"><div class="spin"></div>Carregando o patrimônio…</div></div>
-<div class="foot" id="foot">Consulta patrimonial · desenvolvido por Washington Sousa</div>
+<div class="foot" id="foot">Consulta patrimonial · desenvolvido por WCS Serviços</div>
 <button class="toTop" id="toTop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="sh" id="sh" onclick="if(event.target===this)fechaSh()"><div class="shc"><div class="shh"><b id="sht"></b><button onclick="fechaSh()">✕</button></div><div class="shl" id="shl"></div></div></div>
 <div class="mod" id="mod" onclick="if(event.target===this)fechar()"><div class="mc" id="mc"></div></div>
@@ -259,7 +259,7 @@ var VD=null,VO={u:{},a:{},l:{},m:{}},VLIM=150,LOGOS=[];
 function pl(L){LOGOS=L||[];marcaBase()}
 function marcaBase(){var v=BASE=="V";document.querySelectorAll("#bsw button").forEach(function(b){b.className=b.getAttribute("data-b")==BASE?"on":""});
 var lg=document.getElementById("logos");lg.innerHTML=v&&LOGOS.length?LOGOS.map(function(s,i){return '<img src="'+s+'" class="'+(i?"v":"")+'" alt="">'}).join(""):"";lg.style.display=v&&LOGOS.length?"":"none";
-document.getElementById("foot").textContent=v?"Patrimônio · "+INFO.marcaEmp+(INFO.resp?" · Responsável: "+INFO.resp:""):"Consulta patrimonial · desenvolvido por Washington Sousa";
+document.getElementById("foot").textContent=v?"Patrimônio · "+INFO.marcaEmp+(INFO.resp?" · Responsável: "+INFO.resp:""):"Consulta patrimonial · desenvolvido por WCS Serviços";
 document.getElementById("q").placeholder=v?"Buscar por plaqueta, CR, descrição ou local… (ex.: 3609, notebook, 20º andar)":"Buscar por plaqueta, descrição ou local… (ex.: 6214, cadeira, freezer)";
 var sb=document.getElementById("sub");if(v)sb.textContent="Base "+INFO.nome+(VD?" · atualizada em "+VD.hora:" · carregando…");else if(D)sb.textContent="Projeto: "+INFO.projeto+" · atualizado às "+D.hora;else sb.textContent="Projeto: "+INFO.projeto}
 function setBase(b){if(b==BASE)return;if(b=="V"&&!PTM_NA_CONSULTA)return;BASE=b;try{localStorage.setItem("cBase",b)}catch(e){}try{history.replaceState(null,"",b=="V"?"#patrimonio":location.pathname+location.search)}catch(e){}fechaSh();fechar();F={q:"",sala:"",tipo:"",flag:""};qi.value="";qx();LIM=60;marcaBase();
