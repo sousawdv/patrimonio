@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inventário Patrimonial</title>
+<meta name="theme-color" content="#204D8B">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f3f5f9;font-family:Arial,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#f3f5f9}
+#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#204D8B;text-align:center;pointer-events:none}
+#fb{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;background:#fff;color:#204D8B;border:1px solid #cfd9ea;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(32,77,139,.15);z-index:5}
+</style>
+</head>
+<body>
+<div id="ld"><div><b>Inventário Patrimonial</b><br><br>Abrindo…</div></div>
+<iframe id="app" title="Inventário Patrimonial" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation" allowfullscreen></iframe>
+<a id="fb" href="../" target="_top">Não abriu? Toque aqui</a>
+<script>
+var GP=(function(){var o={};try{o=JSON.parse(localStorage.getItem("gp")||"{}")||{}}catch(e){}var q=new URLSearchParams(location.search);function ok(x){return /^[\w-]{20,120}$/.test(x||"")}var a=q.get("a"),c=q.get("c");if(ok(a))o.a=a;if(ok(c))o.c=c;if(ok(a)||ok(c)){try{localStorage.setItem("gp",JSON.stringify(o))}catch(e){}}if(!ok(o.a))o.a="";if(!ok(o.c))o.c="";return o})();
+(function(){var f=document.getElementById('app'),ld=document.getElementById('ld'),fb=document.getElementById('fb'),ok=false;
+if(!GP.a){ld.innerHTML='<div><b>Inventário Patrimonial</b><br><br>Abra pelo caminho da sua empresa (o link enviado pelo responsável pelo patrimônio).</div>';f.style.display='none';return}
+var u="https://script.google.com/macros/s/"+GP.a+"/exec";fb.href=u;f.src=u;
+f.addEventListener('load',function(){ok=true;ld.style.display='none';setTimeout(function(){try{f.focus()}catch(e){}},300)});
+setTimeout(function(){if(!ok)fb.style.display='block'},15000);
+})();
+</script>
+</body>
+</html>
