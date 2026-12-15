@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão Patrimonial</title>
+<meta name="theme-color" content="#204D8B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--az:#204D8B;--vd:#006A4E;--bg:#f2f5fa;--ln:#e3e9f3;--tx:#1d2737;--mu:#6b7689}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(160deg,#f6f8fc 0%,#eaf0f8 100%);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+h1{margin:0;font-size:30px;font-weight:800;color:var(--az);letter-spacing:-.4px;text-align:center}
+.ln{width:90px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--az),var(--vd));margin:14px auto 10px}
+.s{color:var(--mu);font-size:14.5px;text-align:center;margin:0 0 26px}
+.g{display:grid;grid-template-columns:1fr;gap:16px;width:100%;max-width:720px}
+@media(min-width:700px){.g{grid-template-columns:1fr 1fr}}
+a.c{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:24px 22px;box-shadow:0 6px 22px rgba(32,77,139,.08);transition:transform .15s ease,box-shadow .2s ease,border-color .2s}
+a.c:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(32,77,139,.14);border-color:#b9c8e2}
+a.c:active{transform:scale(.98)}
+.i{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.c1 .i{background:#e8f4ef}.c2 .i{background:#e8eef8}
+.c b{font-size:20px;font-weight:800;letter-spacing:.3px}
+.c1 b{color:var(--vd)}.c2 b{color:var(--az)}
+.c p{margin:0;color:var(--mu);font-size:14px;line-height:1.45}
+.c .q{font-size:12.5px;font-weight:700;color:var(--tx);background:#f1f4f9;border-radius:20px;padding:5px 11px;width:max-content;max-width:100%}
+.go{margin-top:4px;font-weight:700;font-size:14px}
+.c1 .go{color:var(--vd)}.c2 .go{color:var(--az)}
+.f{margin-top:30px;font-size:12.5px;color:var(--mu);text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+ <h1>Gestão Patrimonial</h1>
+ <div class="ln"></div>
+ <p class="s" id="emp">Escolha como você quer entrar.</p>
+ <div class="g">
+  <a class="c c1" id="lc" href="./consulta/">
+   <span class="i">🔎</span>
+   <b>CONSULTA</b>
+   <span class="q">Para usuários e gestores</span>
+   <p>Ver onde está cada bem, por unidade, andar e local. Só consulta, nada é alterado.</p>
+   <span class="go">Abrir consulta →</span>
+  </a>
+  <a class="c c2" id="la" href="./app/">
+   <span class="i">🗂️</span>
+   <b>PATRIMÔNIO</b>
+   <span class="q">Para a administração e o analista de patrimônio</span>
+   <p>Cadastro, inventário, transferências, relatórios e termos. Pede o PIN na entrada.</p>
+   <span class="go">Abrir o app →</span>
+  </a>
+ </div>
+ <div class="f">Desenvolvido por Washington Sousa</div>
+</div>
+<script>
+var GP=(function(){var o={};try{o=JSON.parse(localStorage.getItem("gp")||"{}")||{}}catch(e){}var q=new URLSearchParams(location.search);function ok(x){return /^[\w-]{20,120}$/.test(x||"")}var a=q.get("a"),c=q.get("c");if(ok(a))o.a=a;if(ok(c))o.c=c;if(ok(a)||ok(c)){try{localStorage.setItem("gp",JSON.stringify(o))}catch(e){}}if(!ok(o.a))o.a="";if(!ok(o.c))o.c="";return o})();
+if(GP.c)document.getElementById("lc").href="./consulta/?c="+GP.c;else document.getElementById("lc").style.display="none";
+if(GP.a)document.getElementById("la").href="./app/?a="+GP.a;else document.getElementById("la").style.display="none";
+if(!GP.a&&!GP.c)document.getElementById("emp").textContent="Abra pelo caminho da sua empresa (o link enviado pelo responsável pelo patrimônio).";
+if(GP.c)fetch("https://script.google.com/macros/s/"+GP.c+"/exec"+"?api=empInfo&args=%5B%5D",{credentials:"omit"}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return;var n=j.r.nome;document.title="Gestão Patrimonial · "+n;document.querySelector("h1").textContent="Gestão Patrimonial · "+n}).catch(function(){});
+</script>
+</body>
+</html>
