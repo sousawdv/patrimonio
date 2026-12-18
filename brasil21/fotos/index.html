@@ -38,6 +38,7 @@ body{margin:0;font-family:"Nunito",Arial,sans-serif;background:linear-gradient(1
 var EXEC="https://script.google.com/macros/s/AKfycbwRWRrusaGtUHd4O0Q3YVMcWxxC_XKuNFg9KLBsT0DjjOwBDxFopa_4sIH6XyOvu-_Zuw/exec";
 var TOK="ae31e5acda5a4b7fba56";
 var EXTRA=[{p:"",d:"CAIXA (GABINETE) DE BATERIAS DO NO-BREAK 6464",s:"CENTRAL DE AR",x:1},{p:"",d:"24 BATERIAS DO NO-BREAK 6464, EMBALADAS JUNTAS EM 1 VOLUME",s:"CENTRAL DE AR",x:1}];
+var OVR={"6464":"6464.jpg?v=1"};
 var D=[],Q='',FQ=[],FN=0;
 function api(fn,a){var t=0;return new Promise(function(ok,no){(function vai(){fetch(EXEC,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,a:a})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){if(j&&j.ok)ok(j.r);else no(new Error((j&&j.e)||'Erro'))}).catch(function(e){if(t++<2){setTimeout(vai,1200);return}no(new Error('Sem conexão com o servidor. Confira a internet e toque em atualizar.'))})})()})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -55,6 +56,6 @@ function zoom(i){var x=D[i];if(!x._u)return;var o=document.createElement('div');
 document.addEventListener('click',function(e){var z=e.target.closest('[data-z]');if(z)zoom(+z.getAttribute('data-z'))});
 function carrega(){A().innerHTML='<div class="ldg"><i></i><br><br>carregando os bens…</div>';FQ=[];
  api('confDados',[TOK]).then(function(d){D=(d.itens||[]).map(function(x){return {p:String(x.p||''),d:String(x.d||'').toUpperCase(),s:x.s,f:x.f}}).sort(function(a,b){return (+a.p||0)-(+b.p||0)});D=D.concat(EXTRA.map(function(x){return Object.assign({},x)}));
-  D.forEach(function(x,i){if(!x.x){if(x.p)FQ.push(i);else x._u=''}});pinta();roda()}).catch(function(e){A().innerHTML='<div class="gx"><div class="er">'+esc(e.message)+'</div></div>'})}
+  D.forEach(function(x,i){if(!x.x){if(OVR[x.p]){x._u=OVR[x.p];x._g=OVR[x.p]}else if(x.p)FQ.push(i);else x._u=''}});pinta();roda()}).catch(function(e){A().innerHTML='<div class="gx"><div class="er">'+esc(e.message)+'</div></div>'})}
 carrega();
 </script></body></html>
