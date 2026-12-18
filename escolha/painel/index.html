@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1B4F9C"><meta name="robots" content="noindex, nofollow"><title>Painel · escolhas dos bens Elfa</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",Arial,sans-serif;background:linear-gradient(180deg,#e9f0ff 0%,#f6f8fc 60%);background-attachment:fixed;color:#223}
+.top{background:linear-gradient(135deg,#1B4F9C,#3D7BE0);color:#fff;padding:20px 16px 26px;border-radius:0 0 24px 24px;box-shadow:0 6px 18px rgba(27,79,156,.25);position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.top h1{font:700 22px Fredoka,sans-serif;margin:0}.top p{margin:5px 0 0;opacity:.92;font-size:13px}
+.wr{max-width:900px;margin:0 auto;padding:0 10px 30px}
+.gx{background:#fff;border-radius:18px;margin:12px 0;padding:16px;border:1px solid #e1e8f4;box-shadow:0 4px 14px rgba(32,77,139,.08);animation:up .45s ease both}
+.rs{display:flex;gap:10px;flex-wrap:wrap}.rs div{flex:1;min-width:90px;background:#f1f5fd;border-radius:14px;padding:10px 12px}
+.rs b{display:block;font:700 26px Fredoka,sans-serif;color:#204D8B}.rs span{font-size:12px;color:#667}
+.pe h2{font:700 19px Fredoka,sans-serif;color:#1B4F9C;margin:0}.pe .me{font-size:12.5px;color:#667;margin:3px 0 8px}
+.pe .ob{background:#fff8ec;border-radius:10px;padding:8px 10px;font-size:13px;margin:6px 0}
+.li{display:flex;gap:10px;align-items:center;border-top:1px solid #eef2f8;padding:8px 0}
+.li .mi{width:52px;height:52px;border-radius:10px;background:#eef2fb;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:zoom-in}.li .mi img{width:100%;height:100%;object-fit:cover}
+.li .tt{flex:1;min-width:0}.li .tt b{display:block;font-size:12.5px;text-transform:uppercase;line-height:1.3}.li .tt span{font-size:11.5px;color:#778}
+.li .qq{font:700 16px Fredoka,sans-serif;color:#137a47;white-space:nowrap;text-align:right}.li .qq small{display:block;font:600 11px Nunito,sans-serif;color:#889}
+.av{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px;margin-top:3px;background:#fdecec;color:#9b1c1c}.av.dp{background:#fff3e8;color:#b35a14}
+.bt{border:0;border-radius:12px;padding:9px 14px;font:700 14px Fredoka,sans-serif;background:#eaf1ff;color:#1B4F9C;cursor:pointer;margin-top:8px}
+.zm{position:fixed;inset:0;background:rgba(10,20,40,.93);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}.zm img{max-width:96vw;max-height:82vh;border-radius:12px}.zm p{color:#fff;font-size:14px;margin:12px 16px 0;text-align:center}
+.ft{text-align:center;color:#667;font-size:12px;margin:18px 0}
+.er{background:#fdecec;color:#9b1c1c;border-radius:12px;padding:12px}
+.ldg{text-align:center;padding:40px 0;color:#667}.ldg i{display:inline-block;width:34px;height:34px;border:4px solid #dbe4f5;border-top-color:#3D7BE0;border-radius:50%;animation:gira .8s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gira{to{transform:rotate(360deg)}}
+</style></head><body>
+<div class="top"><h1>📋 Escolhas dos bens Elfa</h1><p id="sub">O que cada pessoa marcou na lista de bens disponíveis</p></div>
+<div class="wr" id="app"><div class="ldg"><i></i><br><br>carregando…</div></div>
+<script>
+var EXEC="https://script.google.com/macros/s/AKfycby_V6xiA_tH_wkSzPH1H-O909fq18LZFv__d_72OnmeTQfyROqanKnpGLyd63cGLkCN-w/exec";
+var ADM=decodeURIComponent((location.hash||'').replace(/^#/,''));var P=[],FT={},FQ=[],FN=0;
+function api(fn,a){var t=0;return new Promise(function(ok,no){(function vai(){fetch(EXEC,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,a:a})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){if(j&&j.ok)ok(j.r);else{var e=new Error((j&&j.e)||'Erro');e.srv=1;throw e}}).catch(function(e){if(e.srv){no(e);return}if(t++<2){setTimeout(vai,1200);return}no(new Error('Sem conexão com o servidor. Toque em atualizar.'))})})()})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(i){return document.getElementById(i)}
+function pinta(d){P=d.pessoas||[];var cnt={};P.forEach(function(p){p.itens.forEach(function(x){if(!x.fora)cnt[x.k]=(cnt[x.k]||0)+1})});
+ var ni=P.reduce(function(a,p){return a+p.itens.length},0);
+ $('app').innerHTML='<div class="gx"><div class="rs"><div><b>'+P.length+'</b><span>'+(P.length==1?'pessoa enviou lista':'pessoas enviaram lista')+'</span></div><div><b>'+ni+'</b><span>itens pedidos</span></div><div><b>'+d.livres+'</b><span>itens livres agora</span></div></div></div>'+
+ (P.length?P.map(function(p,pi){var pc=p.itens.reduce(function(a,x){return a+x.q},0);return '<div class="gx pe"><h2>'+esc(p.nome)+'</h2><div class="me">'+esc([p.cargo,p.setor].filter(Boolean).join(' · '))+'</div><div class="me">Enviou em '+esc(p.em)+' · '+p.itens.length+' '+(p.itens.length==1?'item':'itens')+(pc!=p.itens.length?' · '+pc+' peças':'')+'</div>'+(p.obs?'<div class="ob">💬 '+esc(p.obs)+'</div>':'')+
+  p.itens.map(function(x){var av='';if(x.fora||x.disp<1)av='<span class="av">não está mais livre</span>';else if(x.disp<x.q)av='<span class="av">só '+x.disp+' livre(s) agora</span>';if(cnt[x.k]>1)av+=' <span class="av dp">pedido por '+cnt[x.k]+' pessoas</span>';
+   return '<div class="li"><div class="mi" data-k="'+esc(x.k)+'" data-d="'+esc(x.d)+'">'+(x.f?'⏳':'📦')+'</div><div class="tt"><b>'+esc(x.d)+'</b><span>'+(x.fx&&x.fx!='SEM PLAQUETA'?'Nº '+esc(x.fx):'sem plaqueta')+' · '+esc(x.s||'-')+'</span>'+(x.obs?'<span><br>💬 '+esc(x.obs)+'</span>':'')+(av?'<br>'+av:'')+'</div><div class="qq">'+x.q+'<small>'+(x.q==1?'peça':'peças')+'</small></div></div>'}).join('')+
+  '<button class="bt" data-c="'+pi+'">📋 Copiar lista</button></div>'}).join(''):'<div class="gx">Ninguém enviou lista ainda.</div>')+
+ '<div class="ft">Atualizado '+esc(d.agora)+' · <a href="#" id="rl">atualizar</a></div>';
+ $('rl').onclick=function(e){e.preventDefault();carrega()};
+ FQ=[].slice.call(document.querySelectorAll('.mi')).filter(function(m){return m.textContent=='⏳'});roda()}
+function roda(){while(FN<4&&FQ.length){(function(m){var k=m.getAttribute('data-k');FN++;var f=FT[k]!=null?Promise.resolve(FT[k]):api('escFoto',[ADM,k]);f.then(function(u){FN--;FT[k]=u||'';m.innerHTML=u?'<img src="'+u+'" alt="">':'📦';roda()}).catch(function(){FN--;m.innerHTML='📦';roda()})})(FQ.shift())}}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-c]');if(c){var p=P[+c.getAttribute('data-c')];var t='Lista de '+p.nome+([p.cargo,p.setor].filter(Boolean).length?' – '+[p.cargo,p.setor].filter(Boolean).join(' – '):'')+' ('+p.em+')\n'+p.itens.map(function(x){return (x.fx&&x.fx!='SEM PLAQUETA'?x.fx:'SEM PLAQUETA')+'\t'+x.d+'\t'+x.q}).join('\n');
+  var ok=function(){c.textContent='✅ Copiado';setTimeout(function(){c.textContent='📋 Copiar lista'},1800)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copie:',t)});else prompt('Copie:',t);return}
+ var m=e.target.closest('.mi');if(m){var u=FT[m.getAttribute('data-k')];if(!u)return;var o=document.createElement('div');o.className='zm';o.innerHTML='<img src="'+u+'"><p>'+esc(m.getAttribute('data-d'))+'<br><small>toque para fechar</small></p>';o.onclick=function(){o.remove()};document.body.appendChild(o)}});
+function carrega(){if(ADM.length<16){$('app').innerHTML='<div class="gx"><div class="er">Link do painel incompleto. Use o link completo que o Claude te mandou.</div></div>';return}
+ $('app').innerHTML='<div class="ldg"><i></i><br><br>carregando…</div>';api('escPainel',[ADM]).then(pinta).catch(function(e){$('app').innerHTML='<div class="gx"><div class="er">'+esc(e.message)+'</div></div>'})}
+carrega();
+</script></body></html>
