@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1B4F9C"><meta name="robots" content="noindex, nofollow"><title>Painel de destinação de bens · Elfa Goiânia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Nunito",Arial,sans-serif;background:linear-gradient(180deg,#e9f0ff 0%,#f6f8fc 60%);background-attachment:fixed;color:#223}
+.top{background:linear-gradient(135deg,#1B4F9C,#3D7BE0);color:#fff;padding:20px 16px 24px;border-radius:0 0 24px 24px;box-shadow:0 6px 18px rgba(27,79,156,.25)}
+.top h1{font:700 21px Fredoka,sans-serif;margin:0}.top p{margin:5px 0 0;opacity:.92;font-size:13px}
+.wr{max-width:1100px;margin:0 auto;padding:0 10px 40px}
+.gx{background:#fff;border-radius:18px;margin:12px 0;padding:14px 16px;border:1px solid #e1e8f4;box-shadow:0 4px 14px rgba(32,77,139,.08);animation:up .4s ease both}
+.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fc{border-radius:18px;color:#fff;padding:12px;cursor:pointer;box-shadow:0 6px 16px rgba(20,50,110,.18);transition:transform .2s;border:3px solid transparent}.fc:active{transform:scale(.96)}.fc.on{border-color:#ffd23d}
+.fc .em{font-size:24px}.fc b{display:block;font:700 15px Fredoka,sans-serif;margin-top:4px}.fc span{font-size:12px;font-weight:700;opacity:.95}
+.tb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.tb button{border:2px solid #dbe4f5;background:#fff;color:#204D8B;border-radius:20px;padding:7px 14px;font:600 13px Fredoka,sans-serif;cursor:pointer}.tb button.on{background:#1B4F9C;border-color:#1B4F9C;color:#fff}
+.ps h3{font:700 16px Fredoka,sans-serif;color:#1B4F9C;margin:0}.ps .mt{font-size:12.5px;color:#667;margin-top:2px}.ps .ob{font-size:12.5px;background:#f1f5fd;border-radius:10px;padding:6px 9px;margin-top:6px}
+.tg{display:inline-block;color:#fff;border-radius:20px;padding:2px 9px;font:700 11.5px Fredoka,sans-serif;margin-left:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}th{text-align:left;color:#556;font-weight:700;border-bottom:2px solid #e1e8f4;padding:6px 4px}td{border-bottom:1px solid #eef2f8;padding:6px 4px;vertical-align:top}td.n{text-align:center;font-weight:700;white-space:nowrap}
+tr.cf td{background:#fff4d6}.ds{text-transform:uppercase;font-weight:700}
+.er{background:#fdecec;color:#9b1c1c;border-radius:12px;padding:12px;margin-top:10px}.al{background:#fff4d6;color:#8a5a00;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;margin-top:10px}
+.bt{border:0;border-radius:12px;padding:9px 14px;font:700 13px Fredoka,sans-serif;color:#fff;background:linear-gradient(135deg,#1fb36b,#16a05e);cursor:pointer}
+.ldg{text-align:center;padding:40px 0;color:#667}.ldg i{display:inline-block;width:34px;height:34px;border:4px solid #dbe4f5;border-top-color:#3D7BE0;border-radius:50%;animation:gira .8s linear infinite}
+.vz{color:#778;font-size:13px}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes gira{to{transform:rotate(360deg)}}
+</style></head><body>
+<div class="top"><h1>📋 Painel de destinação de bens · Elfa Goiânia</h1><p id="sub">O que cada filial marcou</p></div>
+<div class="wr" id="app"><div class="ldg"><i></i><br><br>carregando…</div></div>
+<script>
+var EXEC="https://script.google.com/macros/s/AKfycby_V6xiA_tH_wkSzPH1H-O909fq18LZFv__d_72OnmeTQfyROqanKnpGLyd63cGLkCN-w/exec";
+var LISTA="ELFA SOBRAS · FILIAIS";
+var ADM=(location.hash||'').replace(/^#/,'');
+var FIL=[['RIO DE JANEIRO','🏖️',['#e0532b','#ff9a5c']],['BSB LOG','🚚',['#1B4F9C','#3D7BE0']],['GRU','✈️',['#0b7285','#22b8cf']],['CONTAGEM','🏭',['#0f8a6a','#3fd0a0']],['ALEXÂNIA DEPÓSITO','📦',['#a15c00','#f0a030']],['BSB BRASIL 21','🏢',['#5b2be0','#a06cff']],['OUTRA','✏️',['#4a5568','#8a94a6']]];
+var R=null,VER='bem',SF='';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(fn,a){return fetch(EXEC,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,a:a})}).then(function(r){if(!r.ok)throw new Error('Sem conexão com o servidor.');return r.json()}).then(function(j){if(j&&j.ok)return j.r;throw new Error((j&&j.e)||'Erro')})}
+function fdo(n){for(var i=0;i<FIL.length;i++)if(FIL[i][0]==n)return FIL[i];return ['SEM FILIAL','❔',['#4a5568','#a0aec0']]}
+function tag(n,dn){var f=fdo(n);return '<span class="tg" style="background:'+f[2][0]+'">'+f[1]+' '+esc(dn||n||'SEM FILIAL')+'</span>'}
+function porBem(){var B={},o=[];(R.pessoas||[]).forEach(function(p){p.itens.forEach(function(x){if(x.fora)return;var b=B[x.k];if(!b){b=B[x.k]={k:x.k,fx:x.fx,d:x.d,s:x.s,disp:x.disp,f:{},q:0,quem:[]};o.push(b)}b.f[p.filial]=(b.f[p.filial]||0)+x.q;b.q+=x.q;b.quem.push(p.nome+' ('+(p.dest||p.filial)+')')})});
+ o.sort(function(a,b){return (b.q>b.disp)-(a.q>a.disp)||a.d.localeCompare(b.d)});return o}
+function pinta(){var P=R.pessoas||[];var S={};FIL.forEach(function(f){S[f[0]]={p:0,i:0,q:0}});P.forEach(function(p){var s=S[p.filial]||(S[p.filial]={p:0,i:0,q:0});s.p++;p.itens.forEach(function(x){if(!x.fora){s.i++;s.q+=x.q}})});
+ var B=porBem(),cf=B.filter(function(b){return b.q>b.disp}).length;
+ var h='<div class="gx"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>'+R.livres+'</b> itens disponíveis · '+P.length+(P.length==1?' lista enviada':' listas enviadas')+'</div><div style="display:flex;gap:8px"><button class="bt" id="at" style="background:#3D7BE0">🔄 Atualizar</button><button class="bt" id="cs">⬇️ Baixar planilha (CSV)</button></div></div>'+
+  '<div class="fs">'+FIL.map(function(f){var s=S[f[0]];return '<div class="fc'+(SF==f[0]?' on':'')+'" data-f="'+f[0]+'" style="background:linear-gradient(135deg,'+f[2][0]+','+f[2][1]+')"><span class="em">'+f[1]+'</span><b>'+f[0]+'</b><span>'+s.p+(s.p==1?' pessoa':' pessoas')+' · '+s.i+' itens · '+s.q+' peças</span></div>'}).join('')+'</div>'+
+  (cf?'<div class="al">⚠️ '+cf+(cf==1?' bem foi pedido':' bens foram pedidos')+' além do que existe (mais de uma filial quer o mesmo). Eles aparecem em amarelo, no topo de "Por bem".</div>':'')+
+  '<div class="tb"><button data-v="bem"'+(VER=='bem'?' class="on"':'')+'>Por bem</button><button data-v="pes"'+(VER=='pes'?' class="on"':'')+'>Por pessoa</button>'+(SF?'<button data-f="">✕ todas as filiais</button>':'')+'</div></div><div id="vw"></div>';
+ $('app').innerHTML=h;var V=$('vw');
+ if(VER=='bem'){var L=B.filter(function(b){return !SF||b.f[SF]});
+  V.innerHTML=L.length?'<div class="gx"><table><tr><th>Bem</th>'+FIL.map(function(f){return '<th style="text-align:center">'+f[1]+'<br>'+f[0]+'</th>'}).join('')+'<th style="text-align:center">Tem</th></tr>'+L.map(function(b){return '<tr'+(b.q>b.disp?' class="cf"':'')+'><td><div class="ds">'+esc(b.d)+'</div><div class="vz">'+esc(b.fx||'SEM PLAQUETA')+' · '+esc(b.s||'-')+'</div><div class="vz">'+esc(b.quem.join('; '))+'</div></td>'+FIL.map(function(f){return '<td class="n">'+(b.f[f[0]]||'')+'</td>'}).join('')+'<td class="n">'+b.disp+'</td></tr>'}).join('')+'</table></div>':'<div class="gx vz">Nenhuma filial marcou bens ainda.</div>'}
+ else{var Q=P.filter(function(p){return !SF||p.filial==SF});
+  V.innerHTML=Q.length?Q.map(function(p){return '<div class="gx ps"><h3>'+esc(p.nome)+tag(p.filial,p.dest)+'</h3><div class="mt">'+esc(p.cargo)+' · '+esc(p.setor)+' · enviado em '+esc(p.em)+'</div>'+(p.obs?'<div class="ob">'+esc(p.obs)+'</div>':'')+'<table><tr><th>Bem</th><th style="text-align:center">Quer</th><th style="text-align:center">Tem</th></tr>'+p.itens.map(function(x){return '<tr><td><div class="ds">'+esc(x.d)+'</div><div class="vz">'+esc(x.fx||'SEM PLAQUETA')+' · '+esc(x.s||'-')+(x.fora?' · <b style="color:#9b1c1c">NÃO ESTÁ MAIS DISPONÍVEL</b>':'')+'</div></td><td class="n">'+x.q+'</td><td class="n">'+x.disp+'</td></tr>'}).join('')+'</table></div>'}).join(''):'<div class="gx vz">Nenhuma lista enviada'+(SF?' por '+esc(SF):'')+' ainda.</div>'}}
+function csv(){var L=[['Filial destino','Nome','Cargo','Setor','Enviado em','Plaqueta(s)','Descrição','Sala na Elfa','Qtd que quer','Qtd disponível','Situação','Observação geral']];
+ (R.pessoas||[]).forEach(function(p){p.itens.forEach(function(x){L.push([p.dest||p.filial,p.nome,p.cargo,p.setor,p.em,x.fx||'SEM PLAQUETA',x.d,x.s,x.q,x.disp,x.fora?'NÃO ESTÁ MAIS DISPONÍVEL':'ATIVA',p.obs])})});
+ var t='\ufeff'+L.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='destinacao-bens-elfa-filiais.csv';document.body.appendChild(a);a.click();a.remove()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b){VER=b.getAttribute('data-v');pinta();return}b=e.target.closest('[data-f]');if(b){var f=b.getAttribute('data-f');SF=(SF==f?'':f);pinta();return}if(e.target.id=='cs')csv();if(e.target.id=='at')carrega()});
+function carrega(){if(ADM.length<16){$('app').innerHTML='<div class="gx"><div class="er">Link do painel incompleto. Abra pelo link completo que você recebeu.</div></div>';return}
+ api('escPainel',[ADM,LISTA]).then(function(r){R=r;(R.pessoas||[]).forEach(function(p){p.dest=p.filial;if(/^OUTRA/.test(p.filial))p.filial='OUTRA'});$('sub').textContent='O que cada filial marcou · atualizado '+r.agora;pinta()}).catch(function(e){$('app').innerHTML='<div class="gx"><div class="er">'+esc(e.message)+'</div></div>'})}
+carrega();
+</script></body></html>
