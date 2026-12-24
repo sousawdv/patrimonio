@@ -135,8 +135,8 @@ function upx(s){return String(s||'').trim().replace(/\s+/g,' ').toUpperCase()}
 function fdo(n){for(var i=0;i<FIL.length;i++)if(FIL[i][0]==n)return FIL[i];return null}
 function grad(f){return 'background:linear-gradient(135deg,'+f[3][0]+','+f[3][1]+')'}
 /* 24/12/2026 (pedido do Washington): só o que sobrou. Fora da página, além do que já está nas remessas da planilha:
-   carga de Alexânia de 23/12 (17 plaquetas), Contagem de 24/12 (8), gerador 6272 (saiu 23/12), cadeira 6055 (cedida) e 6181-6182 (já escolhidas em 21/12). */
-var RES={};[6362,6398,6299,6381,6250,6263,6449,6451,6271,6445,6450,6447,6286,6018,6019,6218,6214,6059,6067,6103,6006,6058,6065,6061,6400,6272,6055,6181,6182].forEach(function(p){RES[p]=1});
+   carga de Alexânia de 23/12 (17 plaquetas), Contagem de 24/12 (8), gerador 6272 (saiu 23/12), cadeira 6055 (cedida) e 6182 (já escolhida em 21/12). */
+var RES={};[6362,6398,6299,6381,6250,6263,6449,6451,6271,6445,6450,6447,6286,6018,6019,6218,6214,6059,6067,6103,6006,6058,6065,6061,6400,6272,6055,6182].forEach(function(p){RES[p]=1});
 /* Em dúvida: em 22/12 ele disse que as cadeiras vermelhas e os 20 puffs vermelhos foram para Alexânia, mas não foram confirmados na remessa. */
 var DUVTX='EM DÚVIDA: em 22/12 você disse que foram para Alexânia, mas não estão na remessa. Confirme aqui.';
 function duv(x){if(x.p.some(function(v){return (v>=6201&&v<=6212)||v==6221}))return 1;return !x.p.length&&/PUFF TIPO PERA VERMELHO/.test(x.d)}
